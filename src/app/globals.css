@@ -24,18 +24,20 @@ h1, h2, h3 { font-family: var(--font-display); letter-spacing: -.01em; }
 h3 { font-family: var(--font-sans); letter-spacing: 0; }
 .font-display { font-family: var(--font-display); }
 
-.btn { display: inline-flex; align-items: center; gap: .5rem; padding: .85rem 1.6rem; font-weight: 600; font-size: .9rem; border-radius: 999px; transition: background .2s, color .2s, border-color .2s; }
-.btn-primary { background: var(--color-brand); color: #fff; }
-.btn-primary:hover { background: var(--color-brand-dark); }
-.btn-navy { background: var(--color-navy); color: #fff; }
-.btn-navy:hover { background: var(--color-navy-dark); }
-.btn-outline { border: 1px solid #fff; color: #fff; }
-.btn-outline:hover { background: #fff; color: var(--color-navy); }
-.btn-accent { background: var(--color-accent); color: #fff; }
-.btn-accent:hover { background: #f0603b; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; padding: .85rem 1.65rem; font-weight: 600; font-size: .9rem; border-radius: 999px; transition: background .2s, color .2s, border-color .2s, transform .2s, box-shadow .2s; }
+.btn:focus-visible { outline: none; box-shadow: 0 0 0 3px rgb(15 157 140 / .35); }
+.btn:active { transform: scale(.98); }
+.btn-primary { background: var(--color-brand); color: #fff; box-shadow: 0 4px 14px -2px rgb(15 157 140 / .35); }
+.btn-primary:hover { background: var(--color-brand-dark); box-shadow: 0 8px 20px -4px rgb(15 157 140 / .45); }
+.btn-navy { background: var(--color-navy); color: #fff; box-shadow: 0 4px 14px -2px rgb(18 63 60 / .28); }
+.btn-navy:hover { background: var(--color-navy-dark); box-shadow: 0 8px 20px -4px rgb(18 63 60 / .38); }
+.btn-outline { border: 1px solid rgb(255 255 255 / .65); color: #fff; }
+.btn-outline:hover { background: #fff; color: var(--color-navy); border-color: #fff; }
+.btn-accent { background: var(--color-accent); color: #fff; box-shadow: 0 4px 14px -2px rgb(255 122 89 / .38); }
+.btn-accent:hover { background: #f0603b; box-shadow: 0 8px 20px -4px rgb(255 122 89 / .48); }
 
 .input { width: 100%; border-radius: .75rem; border: 1px solid #d6e0de; background: #fff; padding: .8rem 1rem; font-size: .95rem; outline: none; transition: border-color .2s, box-shadow .2s; }
-.input:focus { border-color: var(--color-brand); box-shadow: 0 0 0 3px rgb(47 168 224 / .15); }
+.input:focus { border-color: var(--color-brand); box-shadow: 0 0 0 3px rgb(15 157 140 / .16); }
 
 @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 .fade-up { animation: fadeUp .7s ease both; }

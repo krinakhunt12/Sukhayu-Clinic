@@ -25,24 +25,24 @@ export default function Home() {
 
       <section className="container-site grid gap-5 pt-12 md:grid-cols-3">
         {[
-          { bg: "bg-brand text-white", t: "Emergency Case", d: "If you need a doctor urgently outside of opening hours, call our emergency number for immediate service.", btn: <a href={site.phoneHref} className="btn btn-outline mt-6"><Phone className="h-4 w-4" />{site.phone}</a> },
-          { bg: "bg-navy text-white", t: "Doctors Timetable", d: "See who is available today and book a slot with the doctor you prefer.", btn: <Link href="/timetable" className="btn btn-outline mt-6">View Timetable</Link> },
+          { bg: "bg-gradient-to-br from-brand to-brand-dark text-white shadow-lg shadow-brand/20", t: "Emergency Case", d: "If you need a doctor urgently outside of opening hours, call our emergency number for immediate service.", btn: <a href={site.phoneHref} className="btn btn-outline mt-6"><Phone className="h-4 w-4" />{site.phone}</a> },
+          { bg: "bg-gradient-to-br from-navy to-navy-dark text-white shadow-lg shadow-navy/20", t: "Doctors Timetable", d: "See who is available today and book a slot with the doctor you prefer.", btn: <Link href="/timetable" className="btn btn-outline mt-6">View Timetable</Link> },
         ].map((b, i) => (
-          <Reveal key={b.t} variant="up" delay={i * 120} className={`${b.bg} rounded-3xl p-8`}>
+          <Reveal key={b.t} variant="up" delay={i * 120} className={`${b.bg} rounded-3xl p-8 ring-1 ring-white/10`}>
             <h3 className="font-display mb-3 text-2xl font-light">{b.t}</h3><p className="text-sm leading-relaxed text-white/90">{b.d}</p>{b.btn}
           </Reveal>
         ))}
-        <Reveal variant="up" delay={240} className="rounded-3xl bg-brand-light p-8">
+        <Reveal variant="up" delay={240} className="rounded-3xl border border-brand/20 bg-brand-light/70 p-8 shadow-sm">
           <h3 className="font-display mb-3 text-2xl font-light text-navy">Opening Hours</h3>
-          <ul className="text-sm">{site.hours.map((h) => <li key={h.days} className="flex justify-between border-b border-brand/20 py-2.5 last:border-0"><span>{h.days}</span><span className="font-medium">{h.time}</span></li>)}</ul>
+          <ul className="text-sm">{site.hours.map((h) => <li key={h.days} className="flex justify-between border-b border-brand/15 py-2.5 last:border-0"><span className="text-ink/80">{h.days}</span><span className="font-semibold text-navy">{h.time}</span></li>)}</ul>
         </Reveal>
       </section>
 
       <section className="container-site grid gap-14 py-20 md:grid-cols-2 md:items-center">
         <Reveal variant="left" className="relative">
-          <div className="aspect-[4/3] overflow-hidden shadow-2xl"><Scene name="building" hue={200} label="Sukhayu clinic building" /></div>
-          <div className="float-html absolute -bottom-6 -right-4 bg-navy px-6 py-5 text-white shadow-xl md:-right-8"><p className="text-4xl font-light">17+</p><p className="text-xs uppercase tracking-widest text-white/80">Years of care</p></div>
-          <div className="float-html-2 absolute -left-4 -top-4 hex h-20 w-20 bg-brand/80" />
+          <div className="aspect-[4/3] overflow-hidden rounded-3xl shadow-[0_24px_60px_-15px_rgba(18,63,60,0.22)] ring-1 ring-black/5"><Scene name="building" hue={200} label="Sukhayu clinic building" /></div>
+          <div className="float-html absolute -bottom-6 -right-4 rounded-2xl bg-navy px-6 py-5 text-white shadow-xl ring-1 ring-white/10 md:-right-8"><p className="text-4xl font-light">17+</p><p className="text-xs uppercase tracking-widest text-white/80">Years of care</p></div>
+          <div className="float-html-2 absolute -left-4 -top-4 -z-10 hex h-20 w-20 bg-brand/80" />
         </Reveal>
         <Reveal variant="right">
           <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-brand">Welcome to {site.name}</p>
@@ -107,11 +107,13 @@ export default function Home() {
         <div className="grid gap-6 md:grid-cols-3">
           {testimonials.map((t, i) => (
             <Reveal key={t.name} variant="flip" delay={i * 120}>
-              <figure className="h-full border-t-2 border-brand bg-white p-8 shadow-md transition hover:-translate-y-1 hover:shadow-xl">
-                <Quote className="h-8 w-8 text-brand/40" />
-                <div className="mt-2 flex">{Array.from({ length: 5 }).map((_, k) => <Star key={k} className="h-4 w-4 fill-[#ffb400] text-[#ffb400]" />)}</div>
-                <blockquote className="mt-3 leading-relaxed text-ink/80">{t.text}</blockquote>
-                <figcaption className="mt-5 flex items-center gap-3"><span className="grid h-11 w-11 place-items-center rounded-full bg-brand text-sm font-semibold text-white">{t.name.split(" ").map((p) => p[0]).join("")}</span><span><p className="font-semibold">{t.name}</p><p className="text-sm text-muted">{t.role}</p></span></figcaption>
+              <figure className="flex h-full flex-col justify-between rounded-2xl border border-slate-200/80 border-t-4 border-t-brand bg-white p-8 shadow-[0_4px_20px_-4px_rgba(18,63,60,0.06)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_38px_-8px_rgba(18,63,60,0.14)]">
+                <div>
+                  <Quote className="h-8 w-8 text-brand/35" />
+                  <div className="mt-2 flex gap-0.5">{Array.from({ length: 5 }).map((_, k) => <Star key={k} className="h-4 w-4 fill-[#ffb400] text-[#ffb400]" />)}</div>
+                  <blockquote className="mt-4 leading-relaxed text-ink/85">{t.text}</blockquote>
+                </div>
+                <figcaption className="mt-6 flex items-center gap-3 border-t border-slate-100 pt-5"><span className="grid h-11 w-11 place-items-center rounded-full bg-brand text-sm font-semibold text-white ring-4 ring-brand-light">{t.name.split(" ").map((p) => p[0]).join("")}</span><span><p className="font-semibold text-navy">{t.name}</p><p className="text-xs text-muted">{t.role}</p></span></figcaption>
               </figure>
             </Reveal>
           ))}

@@ -26,7 +26,7 @@ export default function Header() {
     c === "departments" ? departments.map((d) => ({ label: d.name, href: `/departments/${d.slug}` })) : (c as Child[]);
 
   return (
-    <header className="sticky top-0 z-50 bg-white shadow-sm">
+    <header className={`sticky top-0 z-50 transition-all duration-300 ${scrolled ? "border-b border-slate-200/80 bg-white/95 shadow-md backdrop-blur-md" : "bg-white shadow-sm"}`}>
       <div className="hidden bg-navy-dark text-xs text-white/85 md:block">
         <div className="container-site flex items-center justify-between py-2">
           <div className="flex items-center gap-6">

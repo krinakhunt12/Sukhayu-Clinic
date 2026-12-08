@@ -235,12 +235,33 @@ const subjects: Record<Exclude<SceneName, "doctor" | "team">, () => React.ReactN
 
 const doctorDefault = "dr-aarav-mehta";
 
+const sceneImages: Partial<Record<SceneName, string>> = {
+  building: "/images/building.jpg",
+  tooth: "/images/dept-dentistry.jpg",
+  brain: "/images/dept-neurology.jpg",
+  lab: "/images/dept-laboratory.jpg",
+  bone: "/images/dept-orthopedics.jpg",
+};
+
+const doctorImages: Record<string, string> = {
+  "dr-nisha-kapoor": "/images/doctors/dr-nisha-kapoor.jpg",
+  "dr-meera-joshi": "/images/doctors/dr-meera-joshi.jpg",
+};
+
 export default function Scene({
   name, hue = 205, slug, className = "", label, bare = false, src,
 }: { name: SceneName; hue?: number; slug?: string; className?: string; label?: string; bare?: boolean; src?: string }) {
-  if (src) {
+  const resolvedSrc = src ?? (name === "doctor" && slug ? doctorImages[slug] : sceneImages[name]);
+  if (resolvedSrc) {
     // eslint-disable-next-line @next/next/no-img-element
-    return <img src={src} alt={label ?? ""} className={`h-full w-full object-cover ${className}`} />;
+    return (
+      <img
+        src={resolvedSrc}
+        alt={label ?? name}
+        loading="lazy"
+        className={`h-full w-full object-cover ${name === "doctor" ? "object-top" : "object-center"} ${className}`}
+      />
+    );
   }
   let body: React.ReactNode;
   if (name === "doctor") body = <AvatarG look={looks[slug ?? doctorDefault] ?? looks[doctorDefault]} x={200} y={118} s={1.12} />;

@@ -25,7 +25,7 @@ export default function PageHero({ title, crumbs = [], subtitle, scene = "buildi
           </nav>
         </div>
         <div className="float-html relative hidden md:block">
-          <div className="hex h-60 w-60 overflow-hidden bg-white/10 ring-4 ring-white/20"><Scene name={scene} slug={slug} hue={hue} /></div>
+          <div className="hex h-60 w-60 overflow-hidden bg-white/10 shadow-2xl ring-4 ring-white/25"><Scene name={scene} slug={slug} hue={hue} /></div>
         </div>
       </div>
       <svg viewBox="0 0 1200 40" preserveAspectRatio="none" className="absolute inset-x-0 bottom-0 h-8 w-full" aria-hidden fill="none">

@@ -90,13 +90,13 @@ export function Branches() {
       <SectionTitle eyebrow="Our locations" title="Find a clinic near you" text="Three neighbourhood clinics across Ahmedabad, one shared patient record." />
       <div className="grid gap-6 md:grid-cols-3">
         {branches.map((b, i) => (
-          <Reveal key={b.name} variant="up" delay={i * 110} className="overflow-hidden border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
-            <div className="img-zoom aspect-[16/9] overflow-hidden"><Scene name={b.scene} hue={b.hue} label={b.name} /></div>
+          <Reveal key={b.name} variant="up" delay={i * 110} className="group overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_4px_20px_-4px_rgba(18,63,60,0.06)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_38px_-8px_rgba(18,63,60,0.14)]">
+            <div className="img-zoom aspect-[16/9] overflow-hidden bg-brand-light/40"><Scene name={b.scene} hue={b.hue} label={b.name} /></div>
             <div className="p-6">
-              <h3 className="text-lg font-semibold">{b.name}</h3>
+              <h3 className="text-lg font-semibold text-navy transition group-hover:text-brand">{b.name}</h3>
               <p className="mt-2 flex gap-2 text-sm text-muted"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand" />{b.address}</p>
               <p className="mt-1 text-sm text-muted">{b.hours} · {b.phone}</p>
-              <div className="mt-3 flex flex-wrap gap-2">{b.tags.map((t) => <span key={t} className="pill bg-brand-light px-3 py-1 text-xs font-medium text-brand-dark">{t}</span>)}</div>
+              <div className="mt-4 flex flex-wrap gap-2">{b.tags.map((t) => <span key={t} className="pill bg-brand-light px-3 py-1 text-xs font-medium text-brand-dark">{t}</span>)}</div>
             </div>
           </Reveal>
         ))}
@@ -109,11 +109,11 @@ export function DirectorNote() {
   return (
     <section className="bg-soft py-20">
       <div className="container-site grid items-center gap-12 md:grid-cols-[18rem_1fr]">
-        <Reveal variant="left" className="mx-auto w-64 md:w-full"><div className="hex aspect-square overflow-hidden shadow-xl"><Scene name="doctor" slug="dr-aarav-mehta" hue={165} /></div></Reveal>
+        <Reveal variant="left" className="mx-auto w-64 md:w-full"><div className="hex aspect-square overflow-hidden shadow-2xl ring-4 ring-white"><Scene name="doctor" slug="dr-aarav-mehta" hue={165} /></div></Reveal>
         <Reveal variant="right">
           <QuoteIcon className="h-10 w-10 text-accent" />
-          <p className="font-display mt-3 text-2xl font-light leading-snug md:text-3xl">We built {site.name} for the way we would want our own families treated - unhurried, honest and close to home.</p>
-          <p className="mt-5 font-semibold">Dr. Aarav Mehta</p><p className="text-sm text-muted">Founder & Medical Director</p>
+          <p className="font-display mt-3 text-2xl font-light leading-snug text-navy md:text-3xl">We built {site.name} for the way we would want our own families treated - unhurried, honest and close to home.</p>
+          <p className="mt-5 font-semibold text-navy">Dr. Aarav Mehta</p><p className="text-sm text-muted">Founder & Medical Director</p>
         </Reveal>
       </div>
     </section>

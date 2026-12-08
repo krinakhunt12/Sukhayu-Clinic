@@ -26,14 +26,14 @@ export default function GalleryGrid() {
       <div className="mb-8 flex flex-wrap justify-center gap-2">
         {galleryCategories.map((c) => (
           <button key={c} onClick={() => { setCat(c); setSel(null); }}
-            className={`px-5 py-2 text-sm font-medium transition ${cat === c ? "bg-brand text-white" : "bg-soft hover:bg-brand-light"}`}>{c}</button>
+            className={`rounded-full px-5 py-2 text-sm font-medium transition ${cat === c ? "bg-brand text-white shadow-sm" : "bg-soft text-ink/80 hover:bg-brand-light hover:text-brand-dark"}`}>{c}</button>
         ))}
       </div>
-      <div key={cat} className="stagger grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
+      <div key={cat} className="stagger grid grid-cols-2 gap-5 md:grid-cols-3 lg:grid-cols-4">
         {items.map((g, i) => (
-          <button key={g.id} onClick={() => setSel(i)} className={`group relative block overflow-hidden text-left ${g.ratio === "tall" ? "row-span-2" : ""}`}>
+          <button key={g.id} onClick={() => setSel(i)} className={`group relative block overflow-hidden rounded-2xl text-left shadow-sm ring-1 ring-black/5 transition hover:shadow-xl ${g.ratio === "tall" ? "row-span-2" : ""}`}>
             <div className={`img-zoom overflow-hidden ${g.ratio === "tall" ? "aspect-[3/4.2]" : "aspect-[4/3]"}`}><Scene name={galleryScene[g.id]} hue={g.hue} label={g.title} /></div>
-            <span className="absolute inset-x-0 bottom-0 translate-y-full bg-navy-dark/85 p-3 text-sm text-white transition group-hover:translate-y-0">{g.title}<span className="block text-xs text-white/60">{g.cat}</span></span>
+            <span className="absolute inset-x-0 bottom-0 translate-y-full bg-navy-dark/90 p-3.5 text-sm font-medium text-white backdrop-blur-sm transition duration-300 group-hover:translate-y-0">{g.title}<span className="block text-xs font-normal text-white/70">{g.cat}</span></span>
           </button>
         ))}
       </div>
