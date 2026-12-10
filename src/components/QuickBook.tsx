@@ -1,14 +1,29 @@
 "use client";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CalendarDays, Stethoscope, UserRound } from "lucide-react";
 import { departments, doctors } from "@/data/site";
+import { getPref, savePref } from "@/lib/cookies";
 
 export default function QuickBook() {
   const r = useRouter();
   const [dept, setDept] = useState("");
   const [doc, setDoc] = useState("");
-  const go = (e: React.FormEvent) => { e.preventDefault(); const q = new URLSearchParams(); if (dept) q.set("dept", dept); if (doc) q.set("doctor", doc); r.push(`/appointment${q.size ? `?${q}` : ""}`); };
+  useEffect(() => {
+    const savedDept = getPref("dept");
+    const savedDoc = getPref("doctor");
+    if (savedDept) setDept(savedDept);
+    if (savedDoc) setDoc(savedDoc);
+  }, []);
+  const go = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (dept) savePref("dept", dept);
+    if (doc) savePref("doctor", doc);
+    const q = new URLSearchParams();
+    if (dept) q.set("dept", dept);
+    if (doc) q.set("doctor", doc);
+    r.push(`/appointment${q.size ? `?${q}` : ""}`);
+  };
   const sel = "w-full appearance-none rounded-xl border border-slate-200 bg-white py-3 pl-11 pr-3 text-sm outline-none focus:border-brand";
   return (
     <form onSubmit={go} className="container-site relative z-20 -mt-10">

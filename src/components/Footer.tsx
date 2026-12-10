@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { MapPin, Phone, Mail, Facebook, Instagram, Youtube, Linkedin } from "lucide-react";
 import Logo from "./Logo";
+import CookieSettingsButton from "./CookieSettingsButton";
 import { departments, site } from "@/data/site";
 
 const quick = [
@@ -43,7 +44,10 @@ export default function Footer() {
       <div className="border-t border-white/10">
         <div className="container-site flex flex-col items-center justify-between gap-2 py-5 text-xs md:flex-row">
           <p>© {new Date().getFullYear()} {site.name} {site.suffix}. All rights reserved.</p>
-          <p>For emergencies call <a href={site.phoneHref} className="font-semibold text-white">{site.phone}</a></p>
+          <div className="flex items-center gap-4">
+            <CookieSettingsButton />
+            <p>For emergencies call <a href={site.phoneHref} className="font-semibold text-white">{site.phone}</a></p>
+          </div>
         </div>
       </div>
     </footer>

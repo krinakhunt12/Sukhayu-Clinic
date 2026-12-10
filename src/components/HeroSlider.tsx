@@ -28,7 +28,7 @@ export default function HeroSlider() {
               <div className="absolute inset-y-0 right-0 hidden w-[50%] items-center justify-center md:flex">
                 <div className="relative h-[27rem] w-[27rem] fade-up">
                   <div className="absolute inset-0 hex bg-white/15 ring-1 ring-white/30 backdrop-blur-sm" />
-                  <div className="absolute inset-3 hex overflow-hidden shadow-2xl ring-2 ring-white/40"><Scene name={s.scene} slug={s.slug} hue={s.hue} bare={false} /></div>
+                  <div className="absolute inset-3 hex overflow-hidden shadow-2xl ring-2 ring-white/40"><Scene name={s.scene} slug={s.slug} hue={s.hue} bare={false} className="ken-burns" /></div>
                   <div className="float-html absolute -left-8 top-14 flex items-center gap-3 rounded-2xl bg-white/95 px-4 py-3 text-ink shadow-xl ring-1 ring-black/5 backdrop-blur-md"><HeartPulse className="h-6 w-6 text-[#ff5d73]" /><div><p className="text-[11px] font-medium uppercase tracking-wider text-muted">Heart rate</p><p className="font-semibold text-navy">72 bpm</p></div></div>
                   <div className="float-html-2 absolute -right-4 bottom-24 flex items-center gap-3 rounded-2xl bg-white/95 px-4 py-3 text-ink shadow-xl ring-1 ring-black/5 backdrop-blur-md"><Star className="h-6 w-6 fill-[#ffb400] text-[#ffb400]" /><div><p className="text-[11px] font-medium uppercase tracking-wider text-muted">Patient rating</p><p className="font-semibold text-navy">4.9 / 5</p></div></div>
                   <div className="float-html absolute bottom-5 left-2 flex items-center gap-2 rounded-full bg-navy/95 px-4 py-2 text-sm font-medium shadow-xl ring-1 ring-white/15 backdrop-blur-md"><ShieldCheck className="h-4 w-4 text-brand" />{s.chip}</div>

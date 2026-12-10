@@ -111,6 +111,8 @@ h3 { font-family: var(--font-sans); letter-spacing: 0; }
 .underline-grow:hover { background-size: 100% 2px; }
 .img-zoom img, .img-zoom svg { transition: transform .8s cubic-bezier(.2,.7,.2,1); }
 .img-zoom:hover img, .img-zoom:hover svg { transform: scale(1.08); }
+@keyframes kenBurns { 0%,100% { transform: scale(1) } 50% { transform: scale(1.06) } }
+.ken-burns { animation: kenBurns 18s ease-in-out infinite; will-change: transform; }
 .bar-fill { transform-origin: left; transform: scaleX(0); transition: transform 1.4s cubic-bezier(.2,.7,.2,1); }
 .in .bar-fill, .bar-fill.in { transform: scaleX(1); }
 .stagger > * { opacity: 0; animation: fadeUp .6s cubic-bezier(.2,.7,.2,1) both; }

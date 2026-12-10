@@ -236,16 +236,31 @@ const subjects: Record<Exclude<SceneName, "doctor" | "team">, () => React.ReactN
 const doctorDefault = "dr-aarav-mehta";
 
 const sceneImages: Partial<Record<SceneName, string>> = {
-  building: "/images/building.jpg",
-  tooth: "/images/dept-dentistry.jpg",
+  heart: "/images/dept-cardiology.jpg",
   brain: "/images/dept-neurology.jpg",
-  lab: "/images/dept-laboratory.jpg",
+  child: "/images/dept-pediatrics.jpg",
   bone: "/images/dept-orthopedics.jpg",
+  tooth: "/images/dept-dentistry.jpg",
+  family: "/images/family-birth.jpg",
+  skin: "/images/dept-dermatology.jpg",
+  lab: "/images/dept-laboratory.jpg",
+  building: "/images/building.jpg",
+  reception: "/images/reception.jpg",
+  calendar: "/images/calendar-booking.jpg",
+  room: "/images/consultation-room.jpg",
+  team: "/images/medical-team.jpg",
+  event: "/images/health-camp.jpg",
 };
 
 const doctorImages: Record<string, string> = {
+  "dr-aarav-mehta": "/images/doctors/dr-aarav-mehta.jpg",
   "dr-nisha-kapoor": "/images/doctors/dr-nisha-kapoor.jpg",
+  "dr-riya-shah": "/images/doctors/dr-riya-shah.jpg",
+  "dr-karan-patel": "/images/doctors/dr-karan-patel.jpg",
   "dr-meera-joshi": "/images/doctors/dr-meera-joshi.jpg",
+  "dr-anjali-desai": "/images/doctors/dr-anjali-desai.jpg",
+  "dr-vikram-rao": "/images/doctors/dr-vikram-rao.jpg",
+  "dr-sana-qureshi": "/images/doctors/dr-sana-qureshi.jpg",
 };
 
 export default function Scene({
