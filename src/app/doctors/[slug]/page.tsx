@@ -15,8 +15,19 @@ type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() { return doctors.map((d) => ({ slug: d.slug })); }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const d = getDoctor((await params).slug);
-  return { title: d?.name ?? "Doctor", description: d?.bio };
+  const { slug } = await params;
+  const d = getDoctor(slug);
+  return {
+    title: d?.name ?? "Doctor",
+    description: d?.bio,
+    alternates: { canonical: `/doctors/${slug}` },
+    openGraph: {
+      title: d ? `${d.name} - ${d.role}` : "Doctor",
+      description: d?.bio,
+      url: `/doctors/${slug}`,
+      images: [{ url: `/images/doctors/${slug}.jpg`, alt: d?.name ?? "Doctor" }],
+    },
+  };
 }
 
 export default async function DoctorPage({ params }: Props) {

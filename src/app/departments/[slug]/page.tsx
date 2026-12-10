@@ -17,8 +17,14 @@ type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() { return departments.map((d) => ({ slug: d.slug })); }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const d = getDepartment((await params).slug);
-  return { title: d?.name ?? "Department", description: d?.short };
+  const { slug } = await params;
+  const d = getDepartment(slug);
+  return {
+    title: d?.name ?? "Department",
+    description: d?.short,
+    alternates: { canonical: `/departments/${slug}` },
+    openGraph: { title: d?.name ?? "Department", description: d?.short, url: `/departments/${slug}` },
+  };
 }
 
 export default async function DepartmentPage({ params }: Props) {

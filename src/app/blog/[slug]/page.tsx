@@ -16,8 +16,20 @@ type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() { return posts.map((p) => ({ slug: p.slug })); }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const p = getPost((await params).slug);
-  return { title: p?.title ?? "Post", description: p?.excerpt };
+  const { slug } = await params;
+  const p = getPost(slug);
+  return {
+    title: p?.title ?? "Post",
+    description: p?.excerpt,
+    alternates: { canonical: `/blog/${slug}` },
+    openGraph: {
+      title: p?.title ?? "Post",
+      description: p?.excerpt,
+      type: "article",
+      publishedTime: p?.date,
+      url: `/blog/${slug}`,
+    },
+  };
 }
 
 export default async function PostPage({ params }: Props) {
